@@ -27,8 +27,7 @@
   </nav>
   <main class ="preset-card-list">
     <% @presets.each do |preset| %>
-
-      <div class="preset-card">
+      <%= link_to editor_path(preset_id: preset.id), class: "preset-card"  do %>
         <div class="preset-card__header">
           <span class="preset-card__icon">📁</span>
           <span class="preset-card__name"><%= preset.name %></span>
@@ -47,7 +46,7 @@
           <span class="preset-card__footer-tagcount">#<%= preset.tags.count %>タグ</span>
           <span class="preset-card__footer-updatedate">📅<%= preset.updated_at %></span>
         </div>
-      </div>
+      <% end %>
     <% end %>
   </main>
 </div>
