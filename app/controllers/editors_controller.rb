@@ -5,8 +5,6 @@ class EditorsController < ApplicationController
     @selected_category =
       Category.find_by(name: params[:selected_category]) || @categories.first 
 
-    @preset = Preset.find_by(id: params[:preset_id])
-
     @tags = @selected_category.tags
 
     # https://docs.ruby-lang.org/ja/latest/method/Array/i/to_h.html
@@ -36,15 +34,8 @@ class EditorsController < ApplicationController
       @category_tag_list[category.name] = category.tags.map(&:name)
     end
 
-    @selected_tags = 
-      if @preset
-        @preset.tags.includes(:category)
-      else
-        []
-      end
-
-    @selected_tag_ids = @selected_tags.map(&:id)
-
-    
+    @preset = Preset.find_by(id: params[:preset_id])
+    @preset_tags = @preset&.tags&.includes(:category) || []
+    @preset_tag_ids = @selected_tags&.map(&:id)
   end
 end
