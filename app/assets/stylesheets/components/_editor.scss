@@ -261,6 +261,7 @@ ul {
   display: flex;
   flex: 0 0 auto;
   align-items: flex-start;
+  gap: 10px;
 
   padding-top: 12px;
   padding-bottom: 12px;
@@ -295,4 +296,119 @@ ul {
 
 .editor-cta-copy-json.is-failed {
   background: #fee2e2;
+}
+
+// プリセット保存ボタン
+.editor-cta-save-preset {
+  color: v.$btn-color-save-preset;
+  border: 1px solid v.$btn-color-save-preset;
+}
+
+// プリセットダイアログ
+.preset-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.preset-dialog.is-hidden {
+  display: none;
+}
+
+.preset-dialog__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.preset-dialog__panel {
+  position: relative;
+  z-index: 1;
+
+  width: min(560px, calc(100% - 32px));
+  margin: 20vh auto 0;
+  padding: 32px;
+
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+}
+
+.preset-dialog__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.preset-dialog__icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 8px;
+  border-radius: 10px;
+
+  background: v.$primary-gradient;
+  color: #FFF;
+}
+
+.preset-dialog__title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: v.$text-main;
+}
+
+.preset-dialog__label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: 400;
+  color: v.$text-sub;
+}
+
+.preset-dialog__label span {
+  color: #ef4444;
+}
+
+.preset-dialog__input,
+.preset-dialog__textarea {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: inherit;
+}
+
+.preset-dialog__textarea {
+  min-height: 140px;
+  resize: none;
+}
+
+.preset-dialog__buttons {
+  display: flex;
+  margin-top: 28px;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.preset-dialog__button {
+  padding: 12px 24px;
+  border: 2px solid v.$border_color;
+  border-radius: 14px;
+  background: #fff;
+  font-weight: 700;
+  color: v.$text-main;
+}
+
+.preset-dialog__button--save {
+  border-color: v.$btn-color-save-preset;
+  background: v.$btn-color-save-preset;
+  color: #fff;
+}
+
+.preset-dialog__input:focus,
+.preset-dialog__textarea:focus {
+  outline: none;
+  border-color: v.$primary-pink;
 }

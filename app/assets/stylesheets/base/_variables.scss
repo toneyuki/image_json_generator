@@ -5,9 +5,15 @@
   --theme-soft:   color-mix(in srgb, var(--category-color) 20%, white);
 }
 
+// ブランドカラー
+$primary-pink: #f06292;
+$secondary-pink:  #7873f5;
+$primary-gradient: linear-gradient(125deg, $primary-pink, $secondary-pink);
+
 // ボタン色
 $btn-color-default: #ffffff;
 $btn-color-copy-json: #56cfc5;
+$btn-color-save-preset: #ff6a94;
 
 // テキストカラー
 $text-main:  #333333;

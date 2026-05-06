@@ -87,6 +87,49 @@
       <span class="material-symbols-outlined">content_copy</span>
       JSONコピー
     </button>
+    <button class="editor-cta-save-preset"
+            data-action="click->tags#openPresetDialog"
+            >
+      <span class="material-symbols-outlined">save_as</span>
+      プリセット保存
+    </button>
   </section>
   <div data-tags-target="toast" class="toast"></div>
+
+  <div class="preset-dialog is-hidden"
+      data-tags-target="presetDialog">
+    <div class="preset-dialog__overlay"
+        data-action="click->tags#closePresetDialog"></div>
+
+    <div class="preset-dialog__panel">
+      <div class="preset-dialog__header">
+        <div class="preset-dialog__icon">
+          <span class="material-symbols-outlined">edit</span>
+        </div>
+
+        <h2 class="preset-dialog__title">プリセットを保存</h2>
+      </div>
+      <label class="preset-dialog__label">
+        プリセット名 <span>*</span>
+      </label>
+      <input class="preset-dialog__input"
+            type="text"
+            placeholder="例：クールキャラクター">
+
+      <label class="preset-dialog__label">メモ</label>
+      <textarea class="preset-dialog__textarea"
+                placeholder="このプリセットの用途や雰囲気をメモ"></textarea>
+
+      <div class="preset-dialog__buttons">
+        <button class="preset-dialog__button preset-dialog__button--cancel"
+                data-action="click->tags#closePresetDialog">
+          キャンセル
+        </button>
+
+        <button class="preset-dialog__button preset-dialog__button--save">
+          保存
+        </button>
+      </div>
+    </div>
+  </div>
 </div>

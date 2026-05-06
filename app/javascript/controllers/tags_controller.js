@@ -7,7 +7,7 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
 
-  static targets = ["count", "preview", "selectedTagPreview", "toast"]
+  static targets = ["count", "preview", "selectedTagPreview", "toast", "presetDialog"]
 
   static values = {
     presetData: Object
@@ -158,5 +158,13 @@ export default class extends Controller {
     setTimeout(() => {
       button.classList.remove(`is-${status}`)
     }, 2000)
+  }
+
+  openPresetDialog() {
+    this.presetDialogTarget.classList.remove("is-hidden")
+  }
+
+  closePresetDialog() {
+    this.presetDialogTarget.classList.add("is-hidden")
   }
 }

@@ -1,10 +1,5 @@
 @use "../base/variables" as v;
 
-// ブランドカラー
-$primary-pink: #f06292;
-$secondary-pink:  #7873f5;
-$primary-gradient: linear-gradient(125deg, $primary-pink, $secondary-pink);
-
 // タイトルフォント
 $font-family-title: "Fredoka", "DM Sans", sans-serif;
 
@@ -32,7 +27,7 @@ $font-family-title: "Fredoka", "DM Sans", sans-serif;
   box-shadow: 1px 4px 8px rgba(0, 0, 0, 0.15);
 
   border-radius: 16px;
-  background: $primary-gradient;  
+  background: v.$primary-gradient;  
 }
 
 .icon-gradient {
@@ -46,7 +41,7 @@ $font-family-title: "Fredoka", "DM Sans", sans-serif;
   font-size: 28px;
   font-weight: 600;
 
-  background: $primary-gradient;
+  background: v.$primary-gradient;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
