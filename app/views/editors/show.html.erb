@@ -114,11 +114,14 @@
       </label>
       <input class="preset-dialog__input"
             type="text"
-            placeholder="例：クールキャラクター">
-
+            placeholder="例：クールキャラクター"
+            data-tags-target="presetName"
+      >
       <label class="preset-dialog__label">メモ</label>
       <textarea class="preset-dialog__textarea"
-                placeholder="このプリセットの用途や雰囲気をメモ"></textarea>
+                placeholder="このプリセットの用途や雰囲気をメモ"
+                data-tags-target="presetMemo"
+      ></textarea>
 
       <div class="preset-dialog__buttons">
         <button class="preset-dialog__button preset-dialog__button--cancel"
@@ -126,7 +129,9 @@
           キャンセル
         </button>
 
-        <button class="preset-dialog__button preset-dialog__button--save">
+        <button class="preset-dialog__button preset-dialog__button--save"
+                data-action="click->tags#savePreset"
+        >
           保存
         </button>
       </div>

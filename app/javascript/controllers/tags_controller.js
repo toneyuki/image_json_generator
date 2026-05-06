@@ -7,7 +7,7 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
 
-  static targets = ["count", "preview", "selectedTagPreview", "toast", "presetDialog"]
+  static targets = ["count", "preview", "selectedTagPreview", "toast", "presetDialog", "presetName", "presetMemo"]
 
   static values = {
     presetData: Object
@@ -166,5 +166,32 @@ export default class extends Controller {
 
   closePresetDialog() {
     this.presetDialogTarget.classList.add("is-hidden")
+  }
+
+  async savePreset() {
+    const selectedTags = this.getSelectedTagsJson()
+
+    const tagIds = Object.values(selectedTags)
+      .flat()
+      .map(tagName => this.tagMapValue[tagName].id)
+
+    const response = await fetch("/presets", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": document.querySelector("meta[name='csrf-token']").content
+      },
+      body: JSON.stringify({
+        preset: {
+          name: this.presetNameTarget.value,
+          memo: this.presetMemoTarget.value,
+          tag_ids: tagIds
+        }
+      })
+    })
+
+    if (response.ok) {
+      this.closePresetDialog()
+    }
   }
 }
