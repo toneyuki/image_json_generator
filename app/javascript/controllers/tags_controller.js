@@ -171,9 +171,12 @@ export default class extends Controller {
   async savePreset() {
     const selectedTags = this.getSelectedTagsJson()
 
+  console.log("tagMapValue", this.tagMapValue)
+  console.log("selectedTags", selectedTags)
+
     const tagIds = Object.values(selectedTags)
       .flat()
-      .map(tagName => this.tagMapValue[tagName].id)
+      .map(tagName => tagMap[tagName].id)
 
     const response = await fetch("/presets", {
       method: "POST",
@@ -184,7 +187,7 @@ export default class extends Controller {
       body: JSON.stringify({
         preset: {
           name: this.presetNameTarget.value,
-          memo: this.presetMemoTarget.value,
+          description: this.presetMemoTarget.value,
           tag_ids: tagIds
         }
       })
@@ -192,6 +195,9 @@ export default class extends Controller {
 
     if (response.ok) {
       this.closePresetDialog()
+      this.presetNameTarget.value = ""
+      this.presetMemoTarget.value = ""
+      this.toastTarget.textContent = "プリセットを保存しました"
     }
   }
 }

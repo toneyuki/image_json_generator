@@ -7,14 +7,11 @@ class PresetsController < ApplicationController
     preset = Preset.new(preset_params)
 
     if preset.save
-      preset.tag_ids = params[:preset][:tag_ids] || []
-
       render json: {
         id: preset.id,
         name: preset.name,
         message: "プリセットを保存しました"
-      }
-
+      }, status: :created
     else
       render json: {
         errors: preset.errors.full_messages
@@ -25,6 +22,6 @@ class PresetsController < ApplicationController
   private
 
   def preset_params
-    params.require(:preset).permit(:name, :memo)
+    params.require(:preset).permit(:name, :description, tag_ids:[])
   end
 end
