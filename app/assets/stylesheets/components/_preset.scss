@@ -82,3 +82,47 @@ button:active {
   overflow: hidden;
   width: 100%;
 }
+
+// プリセットツールバー
+.preset-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: 1px solid rgb(221, 221, 221);
+  padding: 15px;
+}
+
+// 検索エリア
+.preset-toolbar__search {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  flex: 1;
+
+  font-family: v.$font-family-main;
+}
+
+// 検索窓
+.preset-toolbar__search-input {
+  flex: 1;
+
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid rgb(221, 221, 221);
+}
+
+// クリア
+.preset-toolbar__search-clear {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// ソート
+.preset-toolbar__sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

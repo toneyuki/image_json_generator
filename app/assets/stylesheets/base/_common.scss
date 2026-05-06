@@ -1,0 +1,10 @@
+// app\assets\stylesheets\base\_common.scss
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}

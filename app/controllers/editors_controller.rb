@@ -34,8 +34,20 @@ class EditorsController < ApplicationController
       @category_tag_list[category.name] = category.tags.map(&:name)
     end
 
-    @preset = Preset.find_by(id: params[:preset_id])
-    @preset_tags = @preset&.tags&.includes(:category) || []
-    @preset_tag_ids = @selected_tags&.map(&:id)
+    # プリセットの保存データ（タグと紐づくカテゴリをJSに渡す）
+    @preset = Preset.includes(tags: :category).find_by(id: params[:preset_id])
+    @preset_data = {
+      id: @preset&.id,
+      name: @preset&.name,
+      tag_ids: @preset ? @preset.tags.map(&:id) : [],
+      tags: @preset ? @preset.tags.map do |tag|
+        {
+          id: tag.id,
+          name: tag.name,
+          display_name: tag.display_name,
+          category_name: tag.category.name 
+        } 
+      end : []
+    }
   end
 end

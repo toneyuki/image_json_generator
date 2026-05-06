@@ -1,6 +1,10 @@
 <%# app\views\editors\show.html.erb %>
 
-<div class="generator-layout" data-controller="tags">
+<div
+  class="generator-layout"
+  data-controller="tags"
+  data-tags-preset-data-value="<%= @preset_data.to_json %>"
+>
   <%= render 'header'%>
   <div class="editor">
     <aside class="editor--sidebar">
@@ -55,7 +59,7 @@
     </main>
 
     <script>
-      const tagMap = <%= raw @tag_all_map.to_json %>
+      let tagMap = <%= raw @tag_all_map.to_json %>
       const categoryMap = <%= raw @category_all_map.to_json %>
     </script>
 

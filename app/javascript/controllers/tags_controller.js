@@ -9,11 +9,16 @@ export default class extends Controller {
 
   static targets = ["count", "preview", "selectedTagPreview", "toast"]
 
+  static values = {
+    presetData: Object
+  }
+
   connect() {
     this.load()
     this.updateCounts()
     this.updateJsonPreview()
     this.updateSelectedTagPreview()
+    console.log(this.presetDataValue)
   }
 
   toggle(event) {
@@ -38,20 +43,45 @@ export default class extends Controller {
     this.updateCounts()
     this.updateJsonPreview()
     this.updateSelectedTagPreview()
-
-    console.log(selected_tags)
   }
 
   load() {
+    if(this.shouldLoadFromPreset()) {
+      this.loadFromPreset()
+      sessionStorage.setItem("loadedPresetId", String(this.presetDataValue.id))
+    } else {
+      this.loadFromSessionData()
+    }
+  }
+
+  loadFromSessionData() {
     const selected_tags = this.getSelectedTagsJson()
     
     this.element.querySelectorAll("input[type=checkbox]").forEach(item => {
       const categoryName = item.dataset.categoryName
-      
-      if (selected_tags[categoryName]?.includes(item.value)) {
-        item.checked = true
-      }
+      item.checked = selected_tags[categoryName]?.includes(item.value)
     })
+  }
+
+  shouldLoadFromPreset() {
+    if (!(this.hasPresetDataValue && this.presetDataValue.id)) {
+      return false
+    }
+    return sessionStorage.getItem("loadedPresetId") !== String(this.presetDataValue.id) 
+  }
+
+  loadFromPreset() {
+    let selected_tags = {}
+    this.presetDataValue.tags.forEach(tag => {
+      if(!selected_tags[tag.category_name]) {
+        selected_tags[tag.category_name] = []
+      }
+
+      selected_tags[tag.category_name].push(tag.name)
+    })
+
+    sessionStorage.setItem("selectedTags", JSON.stringify(selected_tags))
+    this.loadFromSessionData()
   }
 
   collect() {
