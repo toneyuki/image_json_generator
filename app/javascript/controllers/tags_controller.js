@@ -1,6 +1,7 @@
 // https://stimulus.hotwired.dev/reference/controllers
 
 import { Controller } from "@hotwired/stimulus"
+import { FetchRequest } from '@rails/request.js'
 
 // Connects to data-controller="tags"
 
@@ -168,36 +169,61 @@ export default class extends Controller {
     this.presetDialogTarget.classList.add("is-hidden")
   }
 
+  handleSavePreset(event) {
+    if(this.hasPresetDataValue && this.presetDataValue.id) {
+      this.updatePreset(event)
+    } else {
+      this.openPresetDialog()
+    }
+  }
+
   async savePreset() {
     const selectedTags = this.getSelectedTagsJson()
-
-  console.log("tagMapValue", this.tagMapValue)
-  console.log("selectedTags", selectedTags)
-
     const tagIds = Object.values(selectedTags)
       .flat()
       .map(tagName => tagMap[tagName].id)
 
-    const response = await fetch("/presets", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-CSRF-Token": document.querySelector("meta[name='csrf-token']").content
-      },
+    const request = new FetchRequest('post', '/presets', {
       body: JSON.stringify({
         preset: {
-          name: this.presetNameTarget.value,
-          description: this.presetMemoTarget.value,
+          name: this.presetDataValue.name,
           tag_ids: tagIds
         }
       })
     })
 
+    const response = await request.perform()
+
     if (response.ok) {
-      this.closePresetDialog()
-      this.presetNameTarget.value = ""
-      this.presetMemoTarget.value = ""
-      this.toastTarget.textContent = "プリセットを保存しました"
+      this.flashButton(button, "success")
+    } else {
+      this.flashButton(button, "failed")
+    }
+  }
+
+  async updatePreset(event) {
+    const button = event.currentTarget
+    const selectedTags = this.getSelectedTagsJson()
+    const tagIds = Object.values(selectedTags)
+    .flat()
+    .map(tagName => tagMap[tagName].id)
+
+    const request = new FetchRequest('patch', `/presets/${this.presetDataValue.id}`, {
+      body: JSON.stringify({
+        preset: {
+          name: this.presetDataValue.name,
+          description: this.presetDataValue.description,
+          tag_ids: tagIds
+        }
+      })
+    })
+
+    const response = await request.perform()
+
+    if (response.ok) {
+      this.flashButton(button, "success")
+    } else {
+      this.flashButton(button, "failed")
     }
   }
 }

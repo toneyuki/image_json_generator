@@ -282,26 +282,37 @@ ul {
 
   font-size: 15px;
   font-weight: 600;
+
+  transition: 0.2s;
+
+  &.is-success {
+    color: v.$btn-color-default;
+  }
+
+  &.is-failed {
+    color: v.$btn-color-error;
+    background-color: v.$btn-color-default;
+  }
 }
 
 // JSONコピーボタン
 .editor-cta-copy-json {
   color: v.$btn-color-copy-json;
   border: 1px solid v.$btn-color-copy-json;
-}
 
-.editor-cta-copy-json.is-success {
-  background: #dcfce7;
-}
-
-.editor-cta-copy-json.is-failed {
-  background: #fee2e2;
+  &.is-success {
+    background-color: v.$btn-color-copy-json;
+  }
 }
 
 // プリセット保存ボタン
 .editor-cta-save-preset {
   color: v.$btn-color-save-preset;
   border: 1px solid v.$btn-color-save-preset;
+
+  &.is-success {
+    background-color: v.$btn-color-save-preset;
+  }
 }
 
 // プリセットダイアログ

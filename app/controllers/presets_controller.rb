@@ -19,6 +19,20 @@ class PresetsController < ApplicationController
     end
   end
 
+  def update
+    preset = Preset.find(params[:id])
+
+    if preset.update(preset_params)
+      render json: {
+        message: "プリセットを更新しました"
+      }, status: :ok
+    else
+      render json: {
+        errors: preset.errors.full_messages
+      }, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def preset_params
