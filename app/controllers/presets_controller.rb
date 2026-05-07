@@ -33,6 +33,19 @@ class PresetsController < ApplicationController
     end
   end
 
+  def duplicate
+    org_preset = Preset.find(params[:id])
+
+    new_preset = Preset.create!(
+      name: "#{org_preset.name} のコピー",
+      description: org_preset.description
+    )
+
+    new_preset.tags = org_preset.tags
+
+    head :created
+  end
+
   def destroy
     @preset = Preset.find(params[:id])
     @preset.destroy

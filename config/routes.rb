@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   root "editors#show"
-  resources :presets, only: [:index, :create, :update, :destroy]
+  resources :presets, only: [:index, :create, :update, :destroy] do
+    post :duplicate, on: :member
+  end
   resource :editor, only: [:show]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

@@ -20,13 +20,23 @@ export default class extends Controller {
     this.menuTarget.classList.toggle("is-hidden")
   }
 
-editPreset() {
-  console.log("編集")
-}
+  editPreset() {
+    console.log("編集")
+  }
 
-duplicatePreset() {
-  console.log("複製")
-}
+  async duplicatePreset(event) {
+    event.preventDefault()
+    event.stopPropagation()
+
+    const presetId = event.currentTarget.dataset.presetId
+
+    const request = new FetchRequest("post", `/presets/${presetId}/duplicate`)
+    const response = await request.perform()
+
+    if (response.ok) {
+      window.location.reload()
+    }
+  }
 
   async deletePreset(event) {
     event.preventDefault()
