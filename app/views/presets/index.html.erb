@@ -30,7 +30,7 @@
   </nav>
   <main class ="preset-card-list">
     <% @presets.each do |preset| %>
-      <div class="preset-card" data-controller="presets">
+      <div class="preset-card" data-controller="presets" data-preset-card>
         <%= link_to editor_path(preset_id: preset.id), class: "preset-card__body"  do %>
           <div class="preset-card__header">
             <span class="material-symbols-outlined preset-card__icon">folder_open</span>
@@ -63,10 +63,14 @@
           <span class="material-symbols-outlined">more_vert</span>
         </button>
 
-        <div class="preset-card__menu is-hidden" data-presets-target="menu">
-          <button type="button">編集</button>
-          <button type="button">複製</button>
-          <button type="button" class="is-danger">削除</button>
+        <div class="preset-card__menu is-hidden"
+            data-presets-target="menu"
+        >
+          <button data-action="click->presets#editPreset">編集</button>
+          <button data-action="click->presets#duplicatePreset">複製</button>
+          <button data-action="click->presets#deletePreset"
+                  data-preset-id="<%= preset.id %>"
+                  >削除</button>
         </div>
       </div>
     <% end %>

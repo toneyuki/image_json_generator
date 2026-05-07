@@ -113,10 +113,13 @@
 // カード内
 .preset-card {
   position: relative;
+  min-height: 160px;
 }
 
 .preset-card__body {
   display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
   text-decoration: none;
   color: inherit;
 }
@@ -134,18 +137,41 @@
 }
 
 .preset-card__menu {
+  display: flex;
   position: absolute;
-  top: 58px;
+  flex-direction: column;
+
+  top: 50px;
   right: 20px;
-  z-index: 3;
 
-  width: 160px;
-  padding: 10px;
+  gap: 2px;
 
-  border: 1px solid #e5e7eb;
+  width: 104px;
+  padding: 4px;
+
+  border: 1px solid v.$border_color;
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  background: v.$bg_white;
+
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+}
+
+.preset-card__menu button {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  padding: 7px 8px;
+
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: left;
+
+  cursor: pointer;
 }
 
 .preset-card__menu.is-hidden {
@@ -185,6 +211,8 @@
   padding: 0px 10px 8px;
   font-family: v.$font-family-main;
   font-size: 11px;
+  line-height: 1.5;
+  min-height: calc(1.5em * 2);
   font-weight:bold;
   color: v.$text-sub
 }

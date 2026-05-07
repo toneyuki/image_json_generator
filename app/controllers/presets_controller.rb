@@ -33,6 +33,13 @@ class PresetsController < ApplicationController
     end
   end
 
+  def destroy
+    @preset = Preset.find(params[:id])
+    @preset.destroy
+
+    head :ok
+  end
+
   private
 
   def preset_params
