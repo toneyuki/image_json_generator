@@ -111,6 +111,48 @@
 
 
 // カード内
+.preset-card {
+  position: relative;
+}
+
+.preset-card__body {
+  display: flex;
+  text-decoration: none;
+  color: inherit;
+}
+
+// 右の3点リーダー
+.preset-card__menu-button {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+  z-index: 2;
+
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.preset-card__menu {
+  position: absolute;
+  top: 58px;
+  right: 20px;
+  z-index: 3;
+
+  width: 160px;
+  padding: 10px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.preset-card__menu.is-hidden {
+  display: none;
+}
+
+// ヘッダー
 .preset-card__header {
   display: inline-flex;
   align-items: center;
