@@ -177,7 +177,9 @@ export default class extends Controller {
     }
   }
 
-  async savePreset() {
+  async savePreset(event) {
+    const button = event.currentTarget;
+
     const selectedTags = this.getSelectedTagsJson()
     const tagIds = Object.values(selectedTags)
       .flat()
@@ -186,7 +188,8 @@ export default class extends Controller {
     const request = new FetchRequest('post', '/presets', {
       body: JSON.stringify({
         preset: {
-          name: this.presetDataValue.name,
+          name: this.presetNameTarget.value,
+          description: this.presetMemoTarget.value,
           tag_ids: tagIds
         }
       })
@@ -196,6 +199,7 @@ export default class extends Controller {
 
     if (response.ok) {
       this.flashButton(button, "success")
+      this.closePresetDialog()
     } else {
       this.flashButton(button, "failed")
     }

@@ -2,43 +2,34 @@
 
 @use "../base/variables" as v;
 
-// エディター全体
-button {
-  transform-origin: center;
-  transition: 0.2s;
-}
-
-button:hover {
-  transform: scale(1.01);
-  box-shadow: 1px 2px 2px gray; 
-}
-
-button:active {
-  transform: scale(0.95);
-}
-
 .preset-card-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 
   padding: 20px;
+  overflow-y: scroll;
 }
 
 .preset-card {
-  position: relative;
-  padding: 24px;
-  border: 4px solid #ffd1e3;
-  border-top: none;
+  @include v.category-theme(v.$primary-pink);
+  display: flex;
+  flex-direction: column;
   
+  min-width: 400px;
+  min-height: 150px;
+  border: 4px solid var(--theme-light);
   border-radius: 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.18);
   color: inherit;
   text-decoration: none;
-
-  overflow: hidden;
+  
   transition: 0.2s;
+
+  // 上部グラデーション表示用
+  position: relative;
+  border-top: none;
+  overflow: hidden;
 }
 
 .preset-card:hover {
@@ -49,6 +40,7 @@ button:active {
   transform: scale(1.0); 
 }
 
+// カード上部グラデーション
 .preset-card::before {
   content: "";
   position: absolute;
@@ -66,23 +58,6 @@ button:active {
   );
 }
 
-.generator-layout {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-
-  font-family: v.$font-family-main;
-}
-
-.editor {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  overflow: hidden;
-  width: 100%;
-}
-
 // プリセットツールバー
 .preset-toolbar {
   display: flex;
@@ -98,31 +73,136 @@ button:active {
   display: flex;
   align-items: center;
   gap: 20px;
-
-  flex: 1;
-
-  font-family: v.$font-family-main;
+  flex: 1 0;
 }
 
 // 検索窓
 .preset-toolbar__search-input {
-  flex: 1;
+  flex: 1 0;
+  font-family: v.$font-family-main;
 
-  padding: 15px;
+  padding: 10px;
   border-radius: 10px;
-  border: 1px solid rgb(221, 221, 221);
+  border: 1px solid #dddddd;
 }
 
-// クリア
+// クリアボタン
 .preset-toolbar__search-clear {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  @include v.button-base;
+  padding: 10px;
+  font-size: small;
+  font-weight: 500;
 }
 
 // ソート
 .preset-toolbar__sort {
-  display: flex;
+  @include v.select-wrapper-base;
+}
+
+.preset-toolbar__sort-select {
+  @include v.select-base;
+}
+
+.select-icon {
+  @include v.select-icon-base;
+  color: v.$text-main;
+  font-size: 20px;
+}
+
+
+// カード内
+.preset-card__header {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  padding: 15px 10px 15px;
+  gap: 5px;
+}
+
+// アイコン
+.preset-card__icon {
+  @include v.category-theme(v.$primary-pink);
+
+  padding: 2px 4px 2px;
+  border-radius: 8px;
+
+  background-color: var(--theme-soft);
+  color: var(--theme-deep);
+}
+.preset-card__icon.material-symbols-outlined {
+  font-size: 18px;
+  transform: scaleY(1.15);
+}
+
+.preset-card__name {
+  font-family: v.$font-family-title;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.preset-card__description {
+  padding: 0px 10px 8px;
+  font-family: v.$font-family-main;
+  font-size: 11px;
+  font-weight:bold;
+  color: v.$text-sub
+}
+
+.preset-card__category-area {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px 2px;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.preset-card__tag {
+  @include v.category-theme;
+
+  padding: 2px 8px;
+  border-radius: 8px;
+  background-color: var(--theme-soft);
+  
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--theme-deep);
+}
+
+.preset-card__footer {
+  display: inline-flex;
+  justify-content: space-between;
+  
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 10px 18px 4px;
+}
+
+// フッター上の線
+.preset-card__footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 5%;
+  width: 90%;
+  height: 1px;
+  background-color: v.$border_color;
+}
+
+.preset-card__footer-tagcount {
+  color: v.$text-sub;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.preset-card__footer-updatedate {
+  display: inline-flex;       /* 横並びにする（ブロック要素ならdisplay: flex） */
+  align-items: center;
+  color: v.$text-sub;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.preset-card__footer-updatedate .material-symbols-outlined {
+  font-size: 14px;
+  font-weight: 500;
 }

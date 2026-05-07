@@ -19,23 +19,26 @@
       </button>
     </span>
     <span class="preset-toolbar__sort">
-      <select id="preset-toolbar__sort-select">更新順
+      <select id="preset-toolbar__sort-select" class="preset-toolbar__sort-select">
         <option value="updated">更新順</option>
         <option value="name">名前順</option>
       </select>
+      <span class="material-symbols-outlined select-icon">
+        keyboard_arrow_down
+      </span>
     </span>
   </nav>
   <main class ="preset-card-list">
     <% @presets.each do |preset| %>
       <%= link_to editor_path(preset_id: preset.id), class: "preset-card"  do %>
         <div class="preset-card__header">
-          <span class="preset-card__icon">📁</span>
+          <span class="material-symbols-outlined preset-card__icon">folder_open</span>
           <span class="preset-card__name"><%= preset.name %></span>
         </div>
         <div class="preset-card__description"><%= preset.description %></div>
         <div class="preset-card__category-area">
           <% preset.categories.distinct.each do |category| %>
-            <div class="category"
+            <div class="preset-card__tag"
               style="--category-color: <%= category.image_color %>"
             >
               <%= category.display_name %>
@@ -44,7 +47,11 @@
         </div> 
         <div class="preset-card__footer">
           <span class="preset-card__footer-tagcount">#<%= preset.tags.count %>タグ</span>
-          <span class="preset-card__footer-updatedate">📅<%= preset.updated_at %></span>
+          <span class="preset-card__footer-updatedate">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <%= preset.updated_at %>
+          </span>
+          
         </div>
       <% end %>
     <% end %>

@@ -5,6 +5,76 @@
   --theme-soft:   color-mix(in srgb, var(--category-color) 20%, white);
 }
 
+@mixin category-theme($color: var(--category-color)) {
+  --theme-deep:   #{$color};
+  --theme-middle: color-mix(in srgb, #{$color} 70%, white);
+  --theme-light:  color-mix(in srgb, #{$color} 45%, white);
+  --theme-soft:   color-mix(in srgb, #{$color} 20%, white);
+}
+
+@mixin control-base {
+  min-height: 40px;
+  padding: 0 14px;
+
+  border-radius: 12px;
+  border: 1px solid $border_color;
+
+  font-family: $font-family-main;
+  font-size: 14px;
+
+  transition: 0.2s ease;
+}
+
+@mixin button-base {
+  @include control-base;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  background-color: $btn-color-default;
+
+  cursor: pointer;
+  text-decoration: none;
+
+  transform-origin: center;
+
+  &:hover {
+    transform: scale(1.01);
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+@mixin select-wrapper-base {
+  position: relative;
+  display: inline-block;
+}
+
+@mixin select-base {
+  @include control-base;
+
+  width: 100%;
+  padding: 8px 35px 8px 12px;
+  cursor: pointer;
+
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+@mixin select-icon-base {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
 // ブランドカラー
 $primary-pink: #f06292;
 $secondary-pink:  #7873f5;
@@ -26,7 +96,7 @@ $text-code:  #00d787;
 // 背景・線
 $bg_main: #fafaff;
 $bg_white: #ffffff;
-$border_color: #eeeeee;
+$border_color: #dddddd;
 $bg-code: #0f172a;
 
 // フォント
