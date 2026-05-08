@@ -7,6 +7,8 @@ class GenerationSettingsController < ApplicationController
     @generation_setting = GenerationSetting.first
 
     if @generation_setting.update(generation_setting_params)
+      redirect_to edit_generation_setting_path,
+                  notice: "保存しました"
     else
       render :edit, status: :unprocessable_entity
     end

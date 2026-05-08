@@ -1,9 +1,11 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/generation_settings.yml
 
 one:
   prompt: MyText
-  image_size: MyString
+  image_width: 48
+  image_height: 48
 
 two:
   prompt: MyText
-  image_size: MyString
+  image_width: 128
+  image_height: 128

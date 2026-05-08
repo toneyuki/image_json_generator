@@ -3,7 +3,7 @@
 class GenerationSetting < ApplicationRecord
   validate :single_row_only
 
-  IMAGE_SIZE_OPTIONS = [32, 48, 64, 128, 256, 512].freeze
+  IMAGE_SIZE_OPTIONS = [ 32, 48, 64, 128, 256, 512 ].freeze
 
   validates :image_width,
     inclusion: { in: IMAGE_SIZE_OPTIONS }
