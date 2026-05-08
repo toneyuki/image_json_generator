@@ -24,13 +24,13 @@ COLORS = {
 }
 
 character = Category.find_or_initialize_by(name: "character") do |c|
-  c.display_name: "キャラクター"
+  c.display_name = "キャラクター"
   c.image_color = COLORS[:pal_pink]
   c.save!
 end
 
 role = Category.find_or_initialize_by(name: "role") do |c|
-  c.display_name: "役割・職業"
+  c.display_name = "役割・職業"
   c.image_color = COLORS[:pal_blue]
   c.save!
 end
@@ -95,7 +95,7 @@ composition = Category.find_or_initialize_by(name: "composition") do |c|
   c.save!
 end
 
-exclude = Category.find_or_initialize_by(name: "exclude") do |c|
+negative = Category.find_or_initialize_by(name: "negative") do |c|
   c.display_name = "除外"
   c.image_color = COLORS[:pal_dark]
   c.save!
