@@ -16,7 +16,10 @@
       <ul>
           <% @categories.each do |category| %>
               <li class="category-item">
-                <%= link_to editor_path(selected_category: category.name),
+                <%= link_to editor_path(
+                    selected_category: category.name,
+                    preset_id: @preset&.id || params[:preset_id]
+                  ),
                     class: "category-link #{'active' if category == @selected_category}",
                     style: "--category-color: #{category.image_color};" do %>
                     
