@@ -1,9 +1,9 @@
 Rails.application.routes.draw do
   root "editors#show"
-  resources :presets, only: [:index, :create, :update, :destroy] do
+  resources :presets, only: [ :index, :create, :update, :destroy ] do
     post :duplicate, on: :member
   end
-  resource :editor, only: [:show]
+  resource :editor, only: [ :show ]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -22,5 +22,4 @@ Rails.application.routes.draw do
   # GET /presets/:id/edit   # 編集（あのタグ選択UI）
   # PATCH /presets/:id      # 保存
   # DELETE /presets/:id     # 削除
-
 end

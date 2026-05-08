@@ -3,14 +3,14 @@ class EditorsController < ApplicationController
     @categories =  Category.includes(:tags)
 
     @selected_category =
-      Category.find_by(name: params[:selected_category]) || @categories.first 
+      Category.find_by(name: params[:selected_category]) || @categories.first
 
     @tags = @selected_category.tags
 
     # https://docs.ruby-lang.org/ja/latest/method/Array/i/to_h.html
     # タグのname - id・display_nameのマップ（JSで使用）
     @tag_all_map = Tag.all.to_h do |tag|
-      [tag.name, {
+      [ tag.name, {
         id: tag.id,
         display_name: tag.display_name
         }
@@ -19,8 +19,7 @@ class EditorsController < ApplicationController
 
     # カテゴリのname - id・display_name・image_colorのマップ（JSで使用）
     @category_all_map = Category.all.to_h do |category|
-
-      [category.name, {
+      [ category.name, {
         id: category.id,
         display_name: category.display_name,
         image_color: category.image_color
@@ -45,8 +44,8 @@ class EditorsController < ApplicationController
           id: tag.id,
           name: tag.name,
           display_name: tag.display_name,
-          category_name: tag.category.name 
-        } 
+          category_name: tag.category.name
+        }
       end : []
     }
   end

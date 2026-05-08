@@ -56,6 +56,6 @@ class PresetsController < ApplicationController
   private
 
   def preset_params
-    params.require(:preset).permit(:name, :description, tag_ids:[])
+    params.require(:preset).permit(:name, :description, tag_ids: [])
   end
 end

@@ -7,6 +7,6 @@ class CreatePresetTags < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :preset_tags, [:preset_id, :tag_id], unique: true
+    add_index :preset_tags, [ :preset_id, :tag_id ], unique: true
   end
 end

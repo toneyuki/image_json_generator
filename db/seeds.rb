@@ -19,25 +19,25 @@ COLORS = {
   pal_slate:  "#adb5bd"
 }
 
-personality = Category.find_or_initialize_by(name: "personality") do |c| 
+personality = Category.find_or_initialize_by(name: "personality") do |c|
   c.display_name = "個性"
   c.image_color = COLORS[:pal_pink]
   c.save!
 end
 
-hair = Category.find_or_initialize_by(name: "hair") do |c| 
+hair = Category.find_or_initialize_by(name: "hair") do |c|
   c.display_name = "髪型"
   c.image_color = COLORS[:pal_cyan]
   c.save!
 end
 
-outfit = Category.find_or_initialize_by(name: "outfit") do |c| 
+outfit = Category.find_or_initialize_by(name: "outfit") do |c|
   c.display_name = "服装"
   c.image_color = COLORS[:pal_amber]
   c.save!
 end
 
-exclude = Category.find_or_initialize_by(name: "exclude") do |c| 
+exclude = Category.find_or_initialize_by(name: "exclude") do |c|
   c.display_name = "除外"
   c.image_color = COLORS[:pal_slate]
   c.save!
@@ -63,7 +63,7 @@ PERSONAL_DEFAULT_DATA.each do |d|
     tag.display_name = d[:display_name]
     tag.save!
   end
-end 
+end
 
 HAIR_DEFAULT_DATA = [
   { name: "long_hair",  display_name: "ロングヘア" },
@@ -84,7 +84,7 @@ HAIR_DEFAULT_DATA.each do |d|
     tag.display_name = d[:display_name]
     tag.save!
   end
-end 
+end
 
 OUTFIT_DEFAULT_DATA = [
   { name: "casual",      display_name: "カジュアル" },
@@ -99,7 +99,7 @@ OUTFIT_DEFAULT_DATA.each do |d|
     tag.display_name = d[:display_name]
     tag.save!
   end
-end 
+end
 
 EXCLUDE_DEFAULT_DATA = [
   { name: "weapons",     display_name: "武器" },
@@ -116,7 +116,7 @@ EXCLUDE_DEFAULT_DATA.each do |d|
   end
 end
 
-personality = Category.find_or_initialize_by(name: "personality") do |c| 
+personality = Category.find_or_initialize_by(name: "personality") do |c|
   c.display_name = "個性"
   c.image_color = COLORS[:pal_pink]
   c.save!

@@ -1,4 +1,4 @@
-# 
+#
 class ChangeNullAllOfCategorys < ActiveRecord::Migration[8.1]
   def change
     change_column :categories, :name, :string, null: false

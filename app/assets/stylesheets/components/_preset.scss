@@ -178,6 +178,12 @@
   display: none;
 }
 
+.preset-card__menu-item.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  background: #000;
+}
+
 // ヘッダー
 .preset-card__header {
   display: inline-flex;
