@@ -1,0 +1,96 @@
+<%# app\views\generator_settings\edit.html.erb %>
+
+<div>
+  <%= render 'header'%>
+
+  <main class="settings"
+        data-controller="generator-settings"
+        data-generator-settings-options-value="<%= GenerationSetting::IMAGE_SIZE_OPTIONS.to_json %>">
+    <% sizes = GenerationSetting::IMAGE_SIZE_OPTIONS %>
+    <% width_index = sizes.index(@generation_setting.image_width) || 1 %>
+    <% height_index = sizes.index(@generation_setting.image_height) || 1 %>
+
+    <div class="settings_header">
+      <span class="settings_header__title">生成設定</span>
+      <span class="settings_header__explanation">画像生成時に使用される設定を編集します</span>
+    </div>
+
+    <%= form_with model: @generation_setting do |form| %>
+      <div class="settings_card">
+        <label class="settings_card__title">プロンプト</label>
+        <%= form.text_area :prompt,
+              class: "settings_card_prompt__textarea",
+              placeholder: "プロンプトを入力してください..."
+        %>
+        <span class="settings_card__explanation">画像生成AIに送信される指示文です</span>
+      </div>
+
+      <div class="settings_card">
+        <span class="settings_card__title">画像サイズ</span>
+        <div class="settings_card_size__preview">
+          <div class="settings_card_size__preview_value"
+              data-generator-settings-target="preview">
+            <%= "#{@generation_setting.image_width}x#{@generation_setting.image_height}" %>
+          </div>
+          <span class="settings_card__explanation">ピクセル</span>
+        </div>
+        <div class="settings-slider">
+          <input
+            type="range"
+            min="0"
+            max="<%= GenerationSetting::IMAGE_SIZE_OPTIONS.count - 1 %>"
+            value="<%= width_index %>"
+            class="settings-slider__range"
+            data-generator-settings-target="sliderWidth"
+            data-action="input->generator-settings#updatePreview"
+          />
+
+          <div class="settings-slider__labels">
+            <% GenerationSetting::IMAGE_SIZE_OPTIONS.each_with_index do |size, index| %>
+              <button type="button"
+                      data-index="<%= index %>"
+                      data-action="click->generator-settings#setWidth"
+              ><%= size %></button>
+            <% end %>
+          </div>
+        </div>
+        <div class="settings-slider">
+          <input
+            type="range"
+            min="0"
+            max="<%= GenerationSetting::IMAGE_SIZE_OPTIONS.count - 1 %>"
+            value="<%= height_index %>"
+            class="settings-slider__range"
+            data-generator-settings-target="sliderHeight"
+            data-action="input->generator-settings#updatePreview"
+          />
+
+          <div class="settings-slider__labels">
+            <% GenerationSetting::IMAGE_SIZE_OPTIONS.each_with_index do |size, index| %>
+              <button type="button"
+                      data-index="<%= index %>"
+                      data-action="click->generator-settings#setHeight"
+              ><%= size %></button>
+            <% end %>
+          </div>
+        </div>
+      </div>
+      <div class="settings_footer">
+        <%= form.hidden_field :image_width,
+              data: {
+                generator_settings_target: "inputWidth"
+              } %>
+
+        <%= form.hidden_field :image_height,
+              data: {
+                generator_settings_target: "inputHeight"
+              } %>
+
+        <div class="settings_button">
+          <%= form.submit "保存" %>
+        </div>
+      </div>
+    <% end %>
+  </main>
+</div>
+

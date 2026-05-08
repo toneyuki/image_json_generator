@@ -10,12 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_28_025537) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_08_085147) do
   create_table "categories", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "display_name", null: false
     t.string "image_color", null: false
     t.string "name", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "generation_settings", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "image_height"
+    t.integer "image_width"
+    t.text "prompt"
     t.datetime "updated_at", null: false
   end
 

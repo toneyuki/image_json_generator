@@ -116,8 +116,8 @@ EXCLUDE_DEFAULT_DATA.each do |d|
   end
 end
 
-personality = Category.find_or_initialize_by(name: "personality") do |c|
-  c.display_name = "個性"
-  c.image_color = COLORS[:pal_pink]
-  c.save!
+GenerationSetting.find_or_create_by!(id: 1) do |setting|
+  setting.prompt = "このJSONのcharacter_dataとgeneration_settingsを参照して、指定されたキャラクターアイコン画像を生成してください。"
+  setting.image_width  = 48
+  setting.image_height = 48
 end
