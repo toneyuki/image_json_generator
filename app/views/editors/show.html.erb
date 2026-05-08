@@ -4,6 +4,10 @@
   class="generator-layout"
   data-controller="tags"
   data-tags-preset-data-value="<%= @preset_data.to_json %>"
+  data-tags-generation-settings-value="<%= {
+    prompt: @generation_setting.prompt,
+    image_size: @generation_setting.image_size
+  }.to_json %>"
 >
   <%= render 'header'%>
   <div class="editor">

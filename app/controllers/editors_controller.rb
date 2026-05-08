@@ -48,5 +48,12 @@ class EditorsController < ApplicationController
         }
       end : []
     }
+
+    # 「設定」画面のプロンプトや画像サイズを得るための情報
+    @generation_setting = GenerationSetting.first_or_create!(
+      prompt: "このJSONのcharacter_dataとgeneration_settingsを参照して、指定されたキャラクターアイコン画像を生成してください。",
+      image_width: 48,
+      image_height: 48
+    )
   end
 end

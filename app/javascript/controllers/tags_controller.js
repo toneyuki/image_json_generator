@@ -1,17 +1,17 @@
+// app\javascript\controllers\tags_controller.js
+
 // https://stimulus.hotwired.dev/reference/controllers
 
 import { Controller } from "@hotwired/stimulus"
 import { FetchRequest } from '@rails/request.js'
-
-// Connects to data-controller="tags"
-
 
 export default class extends Controller {
 
   static targets = ["count", "preview", "selectedTagPreview", "toast", "presetDialog", "presetName", "presetMemo"]
 
   static values = {
-    presetData: Object
+    presetData: Object,
+    generationSettings: Object
   }
 
   connect() {
@@ -86,7 +86,10 @@ export default class extends Controller {
   }
 
   collect() {
-    return this.getSelectedTagsJson()
+    return {
+      character_data: this.getSelectedTagsJson(),
+      generation_settings: this.generationSettingsValue
+    }
   }
 
   // https://developer.mozilla.org/ja/docs/Web/API/Window/sessionStorage
@@ -107,9 +110,10 @@ export default class extends Controller {
   // 右カラム 選択中のタグを表示
   updateSelectedTagPreview() {
     const collect = this.collect()
+    const characterData = collect.character_data
     
     const html_category = Object.keys(categoryMap).map((category) => {
-      const tags = collect[category] || []
+      const tags = characterData[category] || []
 
       if(tags.length == 0) return ""
       
@@ -132,13 +136,9 @@ export default class extends Controller {
   // 右カラム JSONプレビューを表示
   updateJsonPreview() {
     const collect = this.collect()
-    const jsonData = {}
 
-    Object.keys(categoryMap).forEach((category) => {
-      jsonData[category] = collect[category] || []
-    })
-
-    this.previewTarget.textContent = JSON.stringify(jsonData, null, 2)
+    this.previewTarget.textContent =
+      JSON.stringify(collect, null, 2)
   }
 
   async copyJsonPreview(event) {
