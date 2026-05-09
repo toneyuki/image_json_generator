@@ -37,8 +37,12 @@
 
   cursor: pointer;
   text-decoration: none;
-
   transform-origin: center;
+
+  .material-symbols-outlined {
+    font-size: inherit;
+    color: inherit;
+  }
 
   &:hover {
     transform: scale(1.01);

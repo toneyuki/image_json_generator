@@ -11,11 +11,13 @@ export default class extends Controller {
 
   static values = {
     presetData: Object,
-    generationSettings: Object
+    generationSettings: Object,
+    categories: Array
   }
 
   connect() {
     this.load()
+    this.loadColors()
     this.updateCounts()
     this.updateJsonPreview()
     this.updateSelectedTagPreview()
@@ -85,16 +87,78 @@ export default class extends Controller {
     this.loadFromSessionData()
   }
 
+  loadColors() {
+    const selectedColors = this.getSelectedColorsJson()
+
+    this.element.querySelectorAll(".color-settings__button").forEach(button => {
+      const categoryName = button.dataset.categoryName
+      const colorSlot = button.dataset.colorSlot
+      const color = selectedColors[categoryName]?.[colorSlot]
+
+      this.applyColorButtonStyle(button, color)
+    })
+  }
+
+  openColorPicker(event) {
+    const button = event.currentTarget
+
+    const input = button.parentElement.querySelector(".color-settings__input")
+
+    input.click()
+  }
+
   collect() {
     return {
-      character_data: this.getSelectedTagsJson(),
+      character_data: this.buildCharacterData(),
       generation_settings: this.generationSettingsValue
     }
   }
 
-  // https://developer.mozilla.org/ja/docs/Web/API/Window/sessionStorage
   getSelectedTagsJson() {
     return JSON.parse(sessionStorage.getItem("selectedTags") || "{}")
+  }
+
+  getSelectedColorsJson() {
+    return JSON.parse(sessionStorage.getItem("selectedColors") || "{}")
+  }
+
+  getSelectedTags(categoryName) {
+    const selectedTags = this.getSelectedTagsJson()
+    return selectedTags[categoryName] || []
+  }
+
+  getSelectedColors(categoryName) {
+    const selectedColors = this.getSelectedColorsJson()
+    return selectedColors[categoryName] || {}
+  }
+
+
+  buildCharacterData() {
+    const result = {}
+
+    this.categoriesValue.forEach(category => {
+      const tags = this.getSelectedTags(category.name)
+      const colors = category.has_colors ? this.getSelectedColors(category.name) : {}
+
+      const hasTags = tags.length > 0
+      const hasColors = Object.keys(colors).length > 0
+
+      if(!hasTags && !hasColors) return
+
+      const categoryData = {}
+
+      if(hasTags) {
+        categoryData.tags = tags
+      }
+
+      if(category.has_colors && hasColors) {
+        categoryData.colors = colors
+      }
+
+      result[category.name] = categoryData
+    })
+
+    return result
   }
 
   // 左カラム カテゴリの選択中のタグ数
@@ -113,21 +177,35 @@ export default class extends Controller {
     const characterData = collect.character_data
     
     const html_category = Object.keys(categoryMap).map((category) => {
-      const tags = characterData[category] || []
+      const categoryData = characterData[category]
+      const tags = categoryData?.tags || []
 
       if(tags.length == 0) return ""
       
-      const categoryInfo = categoryMap[category];
+      const categoryInfo = categoryMap[category]
+
+      const colors = categoryData?.colors || {}
+
+      const colorIcons = Object.entries(colors).map(([slot, color]) => {
+        return ` 
+          <span
+            class="preview-color-chip"
+            title="${slot}"
+            style="background-color: ${color};"
+          ></span>
+        `
+      }).join("")
       
       return [
         `<div class="preview-selected-category-title">`,
           `<span class="preview-category-dot" style="--category-color: ${categoryInfo.image_color};"></span>`,
           `<span>${categoryInfo.display_name}</span>`,
+          `<div class="preview-color-chip-list">${colorIcons}</div>`,
         `</div>`,
         `<div class="preview-selected-tag-list">`,
           tags.map(tag => `<div class="preview-selected-tag" style="--category-color: ${categoryInfo.image_color}">${tagMap[tag].display_name}</div>`).join(""),
         `</div>`
-      ].join("");
+      ].join("")
     }).join("");
 
     this.selectedTagPreviewTarget.innerHTML = html_category;
@@ -151,6 +229,50 @@ export default class extends Controller {
     } catch {
       this.flashButton(button, "failed")
     }
+  }
+
+  updateColor(event) {
+    const input = event.currentTarget
+
+    const categoryName = input.dataset.categoryName
+    const colorSlot = input.dataset.colorSlot
+    const colorValue = input.value
+
+    const selectedColors = this.getSelectedColorsJson()
+
+    selectedColors[categoryName] ||= {}
+    selectedColors[categoryName][colorSlot] = colorValue
+
+    sessionStorage.setItem("selectedColors", JSON.stringify(selectedColors))
+
+    const button = input
+      .closest(".color-settings__item")
+      .querySelector(".color-settings__button")
+
+    this.applyColorButtonStyle(button, colorValue)
+
+    this.updateJsonPreview()
+    this.updateSelectedTagPreview()
+  }
+
+  clearColors(event) {
+    const categoryName =
+      event.currentTarget.dataset.categoryName
+
+    const selectedColors =
+      this.getSelectedColorsJson()
+
+    delete selectedColors[categoryName]
+
+    sessionStorage.setItem(
+      "selectedColors",
+      JSON.stringify(selectedColors)
+    )
+
+    this.loadColors()
+
+    this.updateJsonPreview()
+    this.updateSelectedTagPreview()
   }
 
   flashButton(button, status) {
@@ -190,7 +312,8 @@ export default class extends Controller {
         preset: {
           name: this.presetNameTarget.value,
           description: this.presetMemoTarget.value,
-          tag_ids: tagIds
+          tag_ids: tagIds,
+          category_colors: this.getSelectedColorsJson()
         }
       })
     })
@@ -217,7 +340,8 @@ export default class extends Controller {
         preset: {
           name: this.presetDataValue.name,
           description: this.presetDataValue.description,
-          tag_ids: tagIds
+          tag_ids: tagIds,
+          category_colors: this.getSelectedColorsJson()
         }
       })
     })
@@ -228,6 +352,18 @@ export default class extends Controller {
       this.flashButton(button, "success")
     } else {
       this.flashButton(button, "failed")
+    }
+  }
+
+  applyColorButtonStyle(button, color) {
+    if (color) {
+      button.textContent = color
+      button.style.setProperty("--selected-color", color)
+      button.classList.add("is-selected")
+    } else {
+      button.textContent = "選択"
+      button.style.removeProperty("--selected-color")
+      button.classList.remove("is-selected")
     }
   }
 }

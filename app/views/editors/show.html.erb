@@ -8,6 +8,12 @@
     prompt: @generation_setting.prompt,
     image_size: @generation_setting.image_size
   }.to_json %>"
+  data-tags-categories-value="<%= @categories.map { |category|
+    {
+      name: category.name,
+      has_colors: category.has_colors
+    }
+  }.to_json %>"
 >
   <%= render 'header'%>
   <div class="editor">
@@ -62,6 +68,59 @@
             <%= tag.display_name %>
           </label>
         <% end %>
+      </div>
+
+      <% if @selected_category.has_colors? %>
+        <section class="color-settings">
+          <div class="color-settings__header">
+            <h3 class="color-settings__title">色設定</h3>
+            <button
+              type="button"
+              class="color-settings__clear"
+              data-action="click->tags#clearColors"
+              data-category-name="<%= @selected_category.name %>"  
+            >
+              <span class="material-symbols-outlined">close</span>
+              クリア
+            </button>
+          </div>
+
+          <div class="color-settings__list">
+
+            <% [
+              ["メインカラー", "main"],
+              ["サブカラー", "sub"],
+              ["ワンポイント", "accent"]
+            ].each do |label, slot| %>
+
+              <label class="color-settings__item">
+                <span class="color-settings__label"><%= label %></span>
+                <button
+                  type="button"
+                  class="color-settings__button"
+                  data-action="click->tags#openColorPicker"
+                  data-color-slot="<%= slot %>"
+                  data-category-name="<%= @selected_category.name %>"
+                >
+                  選択
+                </button>
+
+                <input
+                  type="color"
+                  class="color-settings__input"
+                  hidden
+                  data-action="input->tags#updateColor"
+                  data-color-slot="<%= slot %>"
+                  data-category-name="<%= @selected_category.name %>"
+                >
+              </label>
+            <% end %>
+          </div>
+        </section>
+      <% end %>
+      <div class="color-block">
+        <div class=>
+       
       </div>
     </main>
 

@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  preset: one
+  category: one
+  main_color: MyString
+  sub_color: MyString
+  accent_color: MyString
+
+two:
+  preset: two
+  category: two
+  main_color: MyString
+  sub_color: MyString
+  accent_color: MyString

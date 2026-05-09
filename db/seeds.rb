@@ -50,30 +50,35 @@ end
 hair = Category.find_or_initialize_by(name: "hair") do |c|
   c.display_name = "髪型"
   c.image_color = COLORS[:pal_purple]
+  c.has_colors = true
   c.save!
 end
 
 eyes = Category.find_or_initialize_by(name: "eyes") do |c|
   c.display_name = "目"
   c.image_color = COLORS[:pal_cyan]
+  c.has_colors = true
   c.save!
 end
 
 outfit = Category.find_or_initialize_by(name: "outfit") do |c|
   c.display_name = "服装"
   c.image_color = COLORS[:pal_indigo]
+  c.has_colors = true
   c.save!
 end
 
 accessory = Category.find_or_initialize_by(name: "accessory") do |c|
   c.display_name = "アクセサリー"
   c.image_color = COLORS[:pal_gold]
+  c.has_colors = true
   c.save!
 end
 
 background = Category.find_or_initialize_by(name: "background") do |c|
   c.display_name = "背景"
   c.image_color = COLORS[:pal_teal]
+  c.has_colors = true
   c.save!
 end
 

@@ -227,6 +227,17 @@ ul {
   background: var(--theme-soft); 
 }
 
+.preview-color-chip-list {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.preview-color-chip {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
 .json-preview-text {
   display: flex;
   margin: 15px;
@@ -239,6 +250,8 @@ ul {
   font-size: 13px;
   color: v.$text-code;
   font-weight:normal;
+  overflow-x: auto;
+  word-break: break-word;
 }
 
 .editor-cta {
@@ -406,4 +419,63 @@ ul {
 .preset-dialog__textarea:focus {
   outline: none;
   border-color: v.$primary-pink;
+}
+
+.color-settings {
+  margin: 32px 16px;
+  padding: 0 32px 32px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+}
+
+.color-settings__header {
+  display: flex;
+  align-items: center;
+}
+
+.color-settings__title {
+  margin-bottom: 28px;
+
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.color-settings__clear {
+  @include v.button-base;
+  margin-left: auto;
+  font-size: small;
+}
+
+.color-settings__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.color-settings__item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.color-settings__label {
+  font-size: 10px;
+  font-weight: 700;
+  color: v.$text-sub;
+}
+
+.color-settings__button {
+  @include v.button-base;
+  @include v.category-theme(gray);
+  background-color: var(--theme-soft);
+  border: 1px solid var(--theme-light);
+  color: var(--theme-deep)
+}
+
+.color-settings__button.is-selected {
+  background: var(--selected-color);
+  border-color: var(--selected-color);
+  color: var(--selected-color);
 }

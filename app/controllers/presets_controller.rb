@@ -58,4 +58,18 @@ class PresetsController < ApplicationController
   def preset_params
     params.require(:preset).permit(:name, :description, tag_ids: [])
   end
+
+  def save_category_colors!(preset, category_colors)
+    category_colors.each do |category_name, colors|
+      category = Category.find_by!(name: category_name)
+
+      category_color = preset.category_colors.find_or_initialize_by(category:)
+
+      category_color.main_color = colors["main"]
+      category_color.sub_color = colors["sub"]
+      category_color.accent_color = colors["accent"]
+
+      category_color.save!
+    end
+  end
 end
