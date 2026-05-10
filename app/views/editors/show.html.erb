@@ -147,59 +147,99 @@
   </div>
   <section class="editor-cta">
     <button class="editor-cta-copy-json"
-            data-action="click->tags#copyJsonPreview"
-            data-tags-target=""
-            >
+            data-action="click->tags#copyJsonPreview">
       <span class="material-symbols-outlined">content_copy</span>
       JSONコピー
     </button>
+
     <button class="editor-cta-save-preset"
-            data-action="click->tags#handleSavePreset"
-            data-tags-target=""
-            >
+            data-action="click->tags#handleSavePreset">
       <span class="material-symbols-outlined">save_as</span>
       プリセット保存
     </button>
+
+    <button class="editor-cta-import-preset"
+            data-action="click->tags#openImportDialog">
+      <span class="material-symbols-outlined">folder_open</span>
+      JSONインポート
+    </button>
   </section>
+
   <div data-tags-target="toast" class="toast"></div>
 
-  <div class="preset-dialog is-hidden"
-      data-tags-target="presetDialog">
-    <div class="preset-dialog__overlay"
-        data-action="click->tags#closePresetDialog"></div>
+  <%# =========================
+      プリセット保存ダイアログ
+  ========================= %>
 
-    <div class="preset-dialog__panel">
-      <div class="preset-dialog__header">
-        <div class="preset-dialog__icon">
+  <div class="dialog is-hidden" data-tags-target="presetDialog">
+    <div class="dialog__overlay" data-action="click->tags#closePresetDialog"></div>    
+    <div class="dialog__panel">
+      <div class="dialog__header">
+        <div class="dialog__icon">
           <span class="material-symbols-outlined">edit</span>
         </div>
-
-        <h2 class="preset-dialog__title">プリセットを保存</h2>
+        <h2 class="dialog__title">プリセットを保存</h2>
       </div>
-      <label class="preset-dialog__label">
+      <label class="dialog__label">
         プリセット名 <span>*</span>
       </label>
-      <input class="preset-dialog__input"
-            type="text"
-            placeholder="例：クールキャラクター"
-            data-tags-target="presetName"
+      <input
+        class="dialog__input"
+        type="text"
+        placeholder="例：クールキャラクター"
+        data-tags-target="presetName"
       >
-      <label class="preset-dialog__label">メモ</label>
-      <textarea class="preset-dialog__textarea"
-                placeholder="このプリセットの用途や雰囲気をメモ"
-                data-tags-target="presetMemo"
+      <label class="dialog__label">メモ</label>
+      <textarea
+        class="dialog__textarea"
+        placeholder="このプリセットの用途や雰囲気をメモ"
+        data-tags-target="presetMemo"
       ></textarea>
-
-      <div class="preset-dialog__buttons">
-        <button class="preset-dialog__button preset-dialog__button--cancel"
-                data-action="click->tags#closePresetDialog">
+      <div class="dialog__buttons">
+        <button
+          class="dialog__button dialog__button--cancel"
+          data-action="click->tags#closePresetDialog">
           キャンセル
         </button>
-
-        <button class="preset-dialog__button preset-dialog__button--save"
-                data-action="click->tags#savePreset"
-        >
+        <button
+          class="dialog__button dialog__button--save"
+          data-action="click->tags#savePreset">
           保存
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <%# =========================
+      JSONインポートダイアログ
+  ========================= %>
+
+  <div class="dialog is-hidden" data-tags-target="importDialog">
+    <div class="dialog__overlay" data-action="click->tags#closeImportDialog"></div>
+    <div class="dialog__panel">
+      <div class="dialog__header">
+        <div class="dialog__icon">
+          <span class="material-symbols-outlined">upload</span>
+        </div>
+        <h2 class="dialog__title">JSONをインポート</h2>
+      </div>
+      <label class="dialog__label">インポートJSON <span>*</span></label>
+      <textarea
+        class="dialog__textarea"
+        spellcheck="false"
+        placeholder="インポート用のJSON文字列を入力してください"
+        data-tags-target="importTextarea"
+      ></textarea>
+      <div class="dialog__buttons">
+        <button
+          class="dialog__button dialog__button--cancel"
+          data-action="click->tags#closeImportDialog">
+          キャンセル
+        </button>
+        <button
+          class="dialog__button dialog__button--save"
+          data-action="click->tags#importPreset">
+          インポート
         </button>
       </div>
     </div>

@@ -7,7 +7,7 @@ import { FetchRequest } from '@rails/request.js'
 
 export default class extends Controller {
 
-  static targets = ["count", "preview", "selectedTagPreview", "toast", "presetDialog", "presetName", "presetMemo"]
+  static targets = ["count", "preview", "selectedTagPreview", "toast", "presetDialog", "presetName", "presetMemo", "importDialog", "importTextarea"]
 
   static values = {
     presetData: Object,
@@ -84,7 +84,12 @@ export default class extends Controller {
     })
 
     sessionStorage.setItem("selectedTags", JSON.stringify(selected_tags))
+    sessionStorage.setItem("selectedColors",
+      JSON.stringify(this.presetDataValue.category_colors || {})
+    )
+
     this.loadFromSessionData()
+    this.loadColors()
   }
 
   loadColors() {
@@ -94,6 +99,14 @@ export default class extends Controller {
       const categoryName = button.dataset.categoryName
       const colorSlot = button.dataset.colorSlot
       const color = selectedColors[categoryName]?.[colorSlot]
+
+      const input = button
+        .closest(".color-settings__item")
+        .querySelector(".color-settings__input")
+
+      if (color && input) {
+        input.value = color
+      }
 
       this.applyColorButtonStyle(button, color)
     })
@@ -299,6 +312,15 @@ export default class extends Controller {
     }
   }
 
+  openImportDialog() {
+    this.importTextareaTarget.value = ""
+    this.importDialogTarget.classList.remove("is-hidden")
+  }
+
+  closeImportDialog() {
+    this.importDialogTarget.classList.add("is-hidden")
+  }
+
   async savePreset(event) {
     const button = event.currentTarget;
 
@@ -364,6 +386,37 @@ export default class extends Controller {
       button.textContent = "選択"
       button.style.removeProperty("--selected-color")
       button.classList.remove("is-selected")
+    }
+  }
+
+  importPreset() {
+    try {
+      const text = this.importTextareaTarget.value
+      const json = JSON.parse(text)
+      const characterData = json.character_data
+      const selectedTags = {}
+
+      Object.entries(characterData).forEach(([categoryName, categoryData]) => {
+        const tags = categoryData.tags || []
+        selectedTags[categoryName] = tags
+      })
+
+      this.selectedTags = selectedTags
+      sessionStorage.setItem(
+        "selectedTags",
+        JSON.stringify(this.selectedTags)
+      )
+
+      this.loadFromSessionData()
+      this.updateCounts()
+      this.updateJsonPreview()
+      this.updateSelectedTagPreview()
+
+      this.closeImportDialog()
+
+    } catch(error) {
+      console.error(error)
+      alert("JSONの読み込みに失敗しました")
     }
   }
 }

@@ -423,3 +423,51 @@ NEGATIVE_DEFAULT_DATA.each do |d|
     tag.save!
   end
 end
+
+# 
+
+# =========================
+# サンプルプリセット
+# =========================
+
+PRESET_SAMPLE_DATA = [
+  { name: "元気な制服少女",
+    description: "テスト用のサンプルプリセット",
+    tags: [
+      "girl",
+      "high_school_student",
+      "cheerful",
+      "smiling",
+      "long_hair",
+      "blue_eyes",
+      "sailor_uniform",
+      "simple_background",
+      "pixel_art",
+      "chibi_style",
+      "icon"
+    ],
+    colors: {
+      hair: {
+        main: "#ffcc00",
+        sub: "#fff0a0"
+      },
+      eyes: {
+        main: "#4dabf7"
+      },
+      outfit: {
+        main: "#1c7ed6",
+        accent: "#ffffff"
+      },
+      background: {
+        main: "#74c0fc"
+      }
+    }
+  }
+]
+
+PRESET_SAMPLE_DATA.each do |preset_data|
+  preset = Preset.find_or_initialize_by(name: preset_data[:name])
+  preset.description = preset_data[:description]
+  preset.tags = Tag.where(name: preset_data[:tags])
+  preset.save!
+end
