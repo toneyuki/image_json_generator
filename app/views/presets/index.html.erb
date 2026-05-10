@@ -31,7 +31,10 @@
   <main class ="preset-card-list">
     <% @presets.each do |preset| %>
       <div class="preset-card" data-controller="presets" data-preset-card>
-        <%= link_to editor_path(preset_id: preset.id), class: "preset-card__body"  do %>
+        <%= link_to editor_path(preset_id: preset.id),
+          class: "preset-card__body",
+          data: { action: "click->presets#openPreset" }  do
+        %>
           <div class="preset-card__header">
             <span class="material-symbols-outlined preset-card__icon">folder_open</span>
             <span class="preset-card__name"><%= preset.name %></span>

@@ -21,7 +21,6 @@ export default class extends Controller {
     this.updateCounts()
     this.updateJsonPreview()
     this.updateSelectedTagPreview()
-    console.log(this.presetDataValue)
   }
 
   toggle(event) {
@@ -418,5 +417,26 @@ export default class extends Controller {
       console.error(error)
       alert("JSONの読み込みに失敗しました")
     }
+  }
+
+  clearAll(event) {
+    const ok = window.confirm("選択中のタグをすべてクリアします。よろしいですか？")
+
+    if (!ok) {
+      event.preventDefault()
+      return
+    }
+
+    sessionStorage.removeItem("selectedTags")
+    sessionStorage.removeItem("selectedColors")
+
+    this.selectedTags = {}
+
+    this.element.querySelectorAll("input[type=checkbox]").forEach(input => {
+      input.checked = false
+    })
+    this.updateCounts()
+    this.updateSelectedTagPreview()
+    this.updateJsonPreview()
   }
 }

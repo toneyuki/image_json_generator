@@ -9,6 +9,15 @@ export default class extends Controller {
 
   }
 
+  openPreset(event) {
+    event.preventDefault()
+    event.stopPropagation()
+
+    sessionStorage.removeItem("loadedPresetId")
+
+    window.location.href = event.currentTarget.href
+  }
+
   clear() {
     this.inputTarget.value = ""
   }

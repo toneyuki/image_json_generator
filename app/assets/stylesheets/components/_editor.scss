@@ -322,6 +322,15 @@ ul {
   }
 }
 
+.editor-cta__button--clear {
+  color: v.$btn-color-clear;
+  border: 1px solid v.$btn-color-clear;
+
+  &.is-success {
+    background-color: v.$btn-color-clear;
+  }
+}
+
 // プリセットダイアログ
 .dialog {
   position: fixed;
