@@ -168,7 +168,8 @@ PERSONALITY_DEFAULT_DATA = [
   { name: "serious", display_name: "真面目" },
   { name: "kind", display_name: "優しい" },
   { name: "mischievous", display_name: "やんちゃ" },
-  { name: "gentle", display_name: "穏やか" }
+  { name: "gentle", display_name: "穏やか" },
+  { name: "happy", display_name: "幸せ" }
 ]
 
 PERSONALITY_DEFAULT_DATA.each do |d|
@@ -193,7 +194,10 @@ EXPRESSION_POSE_DEFAULT_DATA = [
   { name: "hands_on_hips", display_name: "腰に手を当てる" },
   { name: "determined", display_name: "決意に満ちた顔" },
   { name: "sleepy", display_name: "眠たげな" },
-  { name: "doya", display_name: "ドヤ顔" }
+  { name: "doya", display_name: "ドヤ顔" },
+  { name: "open_mouth", display_name: "開いた口" },
+  { name: "expressive_face", display_name: "豊かな表情" },
+  { name: "blush", display_name: "チーク" }
 ]
 
 EXPRESSION_POSE_DEFAULT_DATA.each do |d|
@@ -218,7 +222,8 @@ HAIR_DEFAULT_DATA = [
   { name: "straight_hair", display_name: "ストレートヘア" },
   { name: "messy_hair", display_name: "無造作ヘア" },
   { name: "ahoge", display_name: "アホ毛" },
-  { name: "antenna_hair", display_name: "触覚ヘア" }
+  { name: "antenna_hair", display_name: "触覚ヘア" },
+  { name: "hair_shine", display_name: "髪のツヤ"}
 ]
 
 HAIR_DEFAULT_DATA.each do |d|
@@ -230,6 +235,7 @@ end
 
 EYES_DEFAULT_DATA = [
   { name: "sharp", display_name: "つり目" },
+  { name: "large", display_name: "大きな目" },
   { name: "round", display_name: "丸め" },
   { name: "sleepy", display_name: "眠たげ" },
   { name: "droopy_eyes", display_name: "たれ目" },
@@ -239,7 +245,8 @@ EYES_DEFAULT_DATA = [
   { name: "gradient_eyes", display_name: "グラデーション" },
   { name: "heterochromia", display_name: "オッドアイ" },
   { name: "vertical_pupils", display_name: "猫目" },
-  { name: "dilated_pupils", display_name: "瞳孔が開いた目" }
+  { name: "dilated_pupils", display_name: "瞳孔が開いた目" },
+  { name: "impressive_eyes", display_name: "印象的な瞳" }
 ]
 
 EYES_DEFAULT_DATA.each do |d|
@@ -323,6 +330,7 @@ end
 STYLE_DEFAULT_DATA = [
   { name: "pixel_art", display_name: "ピクセルアート" },
   { name: "chibi_style", display_name: "ちびキャラ風" },
+  { name: "game_icon", display_name: "ゲームアイコン風" },
   { name: "retro_game_style", display_name: "レトロゲーム風" },
   { name: "icon", display_name: "アイコン風" },
   { name: "16bit_aesthetic", display_name: "16bit風" },
@@ -342,7 +350,8 @@ STYLE_DEFAULT_DATA = [
   { name: "handheld_game_style", display_name: "携帯ゲーム風" },
   { name: "classic_arcade_style", display_name: "アーケードゲーム風" },
   { name: "fantasy_pixel_style", display_name: "ファンタジードット風" },
-  { name: "cyberpunk_style", display_name: "サイバーパンク風" }
+  { name: "cyberpunk_style", display_name: "サイバーパンク風" },
+  { name: "high_detail_pixel_art", display_name: "高密度ドット絵"}
 ]
 
 STYLE_DEFAULT_DATA.each do |d|
@@ -367,7 +376,11 @@ RENDERING_DEFAULT_DATA = [
   { name: "simple_lighting", display_name: "シンプルなライティング" },
   { name: "minimal_detail", display_name: "ディテール控えめ" },
   { name: "pixel_perfect", display_name: "ピクセルパーフェクト" },
-  { name: "crispy_edges", display_name: "くっきりした輪郭" }
+  { name: "crispy_edges", display_name: "くっきりした輪郭" },
+  { name: "soft_shading", display_name: "やわらかめの陰影" },
+  { name: "subtle_gradient_shading", display_name: "なめらか色変化" },
+  { name: "clean_lineart", display_name: "きれいな線" },
+  { name: "vibrant_colors", display_name: "鮮やかな配色" },
 ]
 
 RENDERING_DEFAULT_DATA.each do |d|
