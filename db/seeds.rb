@@ -106,7 +106,7 @@ negative = Category.find_or_initialize_by(name: "negative") do |c|
   c.save!
 end
 
-# 
+#
 
 CHARACTER_DEFAULT_DATA = [
   { name: "girl",               display_name: "女の子" },
@@ -424,7 +424,7 @@ NEGATIVE_DEFAULT_DATA.each do |d|
   end
 end
 
-# 
+#
 
 # =========================
 # サンプルプリセット

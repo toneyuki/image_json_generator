@@ -46,7 +46,7 @@ class EditorsController < ApplicationController
           display_name: tag.display_name,
           category_name: tag.category.name
         }
-      end : [] ,
+      end : [],
       category_colors:
         @preset&.category_colors&.each_with_object({}) do |color, hash|
           hash[color.category.name] = {

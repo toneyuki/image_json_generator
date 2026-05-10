@@ -1,7 +1,6 @@
 require "test_helper"
 
 class GenerationSettingsControllerTest < ActionDispatch::IntegrationTest
-
   test "should get edit" do
     get edit_generation_setting_url
 
