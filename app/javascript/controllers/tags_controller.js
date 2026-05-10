@@ -394,10 +394,15 @@ export default class extends Controller {
       const json = JSON.parse(text)
       const characterData = json.character_data
       const selectedTags = {}
+      const selectedColors = {}
 
       Object.entries(characterData).forEach(([categoryName, categoryData]) => {
         const tags = categoryData.tags || []
         selectedTags[categoryName] = tags
+
+        if(categoryData.colors) {
+          selectedColors[categoryName] = categoryData.colors
+        }
       })
 
       this.selectedTags = selectedTags
@@ -406,7 +411,14 @@ export default class extends Controller {
         JSON.stringify(this.selectedTags)
       )
 
+      this.selectedColors = selectedColors
+      sessionStorage.setItem(
+        "selectedColors",
+        JSON.stringify(this.selectedColors)
+      )
+
       this.loadFromSessionData()
+      this.loadColors()
       this.updateCounts()
       this.updateJsonPreview()
       this.updateSelectedTagPreview()
